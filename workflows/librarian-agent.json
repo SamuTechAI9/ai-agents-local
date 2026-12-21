@@ -65,6 +65,12 @@
               "name": "update_id",
               "value": "={{ $json.result[0].update_id }}",
               "type": "string"
+            },
+            {
+              "id": "a1b2c3d4-chat-4id0-8000-filter000001",
+              "name": "chat_id",
+              "value": "={{ String($json.result?.[0]?.message?.chat?.id ?? '') }}",
+              "type": "string"
             }
           ]
         },
@@ -338,6 +344,50 @@
       ],
       "id": "fff8b027-5513-4d3e-9299-3d8e9854a986",
       "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f1a2b3c4-chat-4id0-8000-notempty0001",
+              "leftValue": "={{ $json.chat_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "f1a2b3c4-chat-4id0-8000-equals000002",
+              "leftValue": "={{ $json.chat_id }}",
+              "rightValue": "={{ String($env.TELEGRAM_CHAT_ID || '') }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -184,
+        -376
+      ],
+      "id": "d4e5f6a7-chat-4id0-8000-ifnode000001",
+      "name": "Filter Allowed Chat ID"
     }
   ],
   "connections": {
@@ -367,7 +417,7 @@
       "main": [
         [
           {
-            "node": "Remove Duplicates",
+            "node": "Filter Allowed Chat ID",
             "type": "main",
             "index": 0
           }
@@ -445,6 +495,18 @@
             "index": 0
           }
         ]
+      ]
+    },
+    "Filter Allowed Chat ID": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
       ]
     }
   },

@@ -64,6 +64,7 @@ flowchart LR
 | Variable | Value |
 |----------|-------|
 | `TELEGRAM_TOKEN` | From @BotFather |
+| `TELEGRAM_CHAT_ID` | Authorized Telegram chat ID for the Librarian filter |
 | `N8N_BLOCK_ENV_ACCESS_IN_NODE` | `false` — lets workflows read the token |
 | `GENERIC_TIMEZONE` / `TZ` | `Europe/Oslo` |
 
@@ -81,6 +82,7 @@ flowchart LR
 docker run -d --name n8n --network host --restart unless-stopped \
   -v ~/n8n_data:/home/node/.n8n \
   -e TELEGRAM_TOKEN='your_bot_token' \
+  -e TELEGRAM_CHAT_ID='your_telegram_chat_id' \
   -e N8N_BLOCK_ENV_ACCESS_IN_NODE=false \
   -e GENERIC_TIMEZONE=Europe/Oslo -e TZ=Europe/Oslo \
   docker.io/n8nio/n8n
